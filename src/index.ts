@@ -8,6 +8,17 @@ const app = new App({
     signingSecret: process.env.SLACK_SIGNING_SECRET!,
 });
 
+
+const options = {
+    timeZone: "America/Toronto",
+    weekday: "long",
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit"
+};
+
 (async () =>    {
 
     app.event("member_joined_channel", async({event,say}) =>    {
@@ -27,11 +38,11 @@ const app = new App({
         }
     });
 
-    app.command('/ethanwang', async ({ command, ack, respond }) => {
+    app.command('/ethanwang', async ({ command, ack, say }) => {
         // Acknowledge command request
         await ack();
-        const date = new Date().toLocaleString("en-US", {timeZone: "America/Toronto"});
-        await respond(`Hey I'm Ethan Wang! It is currently ${date} for me`);
+        let date = new Date().toLocaleString("en-US", options);
+        await say(`Hey I'm Ethan Wang! It is currently ${date} for me`);
     });
 
     await app.start(process.env.PORT || 3000);
